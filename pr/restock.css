@@ -1,0 +1,516 @@
+/* Restock request sub-module — layered on top of dashboard.css, reuses
+   its --ram-red / --ram-yellow / --ram-muted variables. */
+
+/* ---- entrance fade (same feel as pos.css widgets, reuses dashboard.css's
+   ram-fade-slide-in keyframe, loaded first via dashboard.css link) ---- */
+.restock-nav {
+    animation: ram-fade-slide-in 0.4s ease both;
+}
+.restock-tab-panel {
+    animation: ram-fade-slide-in 0.45s ease both;
+    animation-delay: 0.05s;
+}
+.restock-batch-card,
+.restock-request-row {
+    animation: ram-fade-slide-in 0.4s ease both;
+}
+.restock-category-panel.active {
+    animation: ram-fade-slide-in 0.3s ease both;
+}
+.restock-batch-card:nth-child(2), .restock-request-row:nth-child(2) { animation-delay: 0.04s; }
+.restock-batch-card:nth-child(3), .restock-request-row:nth-child(3) { animation-delay: 0.08s; }
+.restock-batch-card:nth-child(4), .restock-request-row:nth-child(4) { animation-delay: 0.12s; }
+.restock-batch-card:nth-child(5), .restock-request-row:nth-child(5) { animation-delay: 0.16s; }
+
+/* ---- Action navigator (tabs) ---- */
+.restock-nav {
+    display: flex;
+    gap: 8px;
+    border-bottom: 1px solid rgba(117, 11, 29, 0.15);
+    margin-bottom: 22px;
+}
+.restock-nav-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: 10px 4px;
+    margin-bottom: -1px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--ram-muted, #8a7a5c);
+    cursor: pointer;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+.restock-nav-btn + .restock-nav-btn { margin-left: 10px; }
+.restock-nav-btn:hover { color: #3a2f1c; }
+.restock-nav-btn.active {
+    color: var(--ram-red, #750b1d);
+    border-bottom-color: var(--ram-red, #750b1d);
+}
+.restock-nav-count {
+    background: rgba(117, 11, 29, 0.1);
+    color: var(--ram-red, #750b1d);
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 1px 8px;
+}
+.restock-nav-btn:not(.active) .restock-nav-count {
+    background: #ebe6d9;
+    color: var(--ram-muted, #8a7a5c);
+}
+
+.restock-tab-panel[hidden] { display: none; }
+
+.restock-category-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+.restock-category-tab-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--ram-cream);
+    border: 1px solid rgba(117, 11, 29, 0.15);
+    border-radius: 999px;
+    padding: 8px 16px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #3a2f1c;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.restock-category-tab-btn:hover {
+    background: #ebe6d9;
+    border-color: rgba(117, 11, 29, 0.25);
+}
+.restock-category-tab-btn.active {
+    background: var(--ram-red, #750b1d);
+    border-color: var(--ram-red, #750b1d);
+    color: #fff;
+}
+.restock-category-tab-btn .category-count {
+    font-size: 0.75rem;
+    font-weight: 700;
+    background: rgba(0, 0, 0, 0.08);
+    border-radius: 999px;
+    padding: 1px 8px;
+    color: inherit;
+}
+.restock-category-tab-btn.active .category-count {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.restock-product-list {
+    display: none;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 14px;
+    margin-bottom: 28px;
+}
+.restock-category-panel.active {
+    display: grid;
+}
+
+.restock-product-row {
+    background: var(--ram-cream);
+    border: 2px solid rgba(117, 11, 29, 0.2);
+    border-radius: 14px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    cursor: pointer;
+    text-align: left;
+    position: relative;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+.restock-product-row:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(117, 11, 29, 0.15);
+}
+.restock-selectable:has(.restock-item-check:checked) {
+    border-color: var(--ram-red, #750b1d);
+    background: #fff5d4;
+}
+
+.restock-check {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+}
+.restock-item-check {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: var(--ram-red, #750b1d);
+}
+
+.restock-product-name {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    width: 100%;
+    padding-right: 22px;
+}
+.restock-product-name strong {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.restock-stock-badge {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+.restock-stock-badge.low {
+    background: rgba(117, 11, 29, 0.1);
+    color: var(--ram-red, #750b1d);
+}
+
+.restock-product-sub {
+    font-size: 0.8rem;
+    color: var(--ram-muted, #8a7a5c);
+}
+
+.restock-bulk-hint {
+    font-size: 0.82rem;
+    color: var(--ram-muted, #8a7a5c);
+    margin: -6px 0 12px;
+}
+
+.restock-item-qty {
+    width: 100%;
+    margin-top: 6px;
+    padding: 6px 8px;
+    border: 1px solid rgba(117, 11, 29, 0.2);
+    border-radius: 8px;
+    font-size: 0.85rem;
+}
+.restock-item-qty:disabled { background: #f4f1ea; color: var(--ram-muted, #8a7a5c); }
+
+.restock-bulk-bar {
+    position: sticky;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #fff;
+    border: 1px solid rgba(117, 11, 29, 0.15);
+    border-radius: 12px;
+    padding: 10px 16px;
+    margin-bottom: 28px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--ram-muted, #8a7a5c);
+}
+
+.restock-request-form {
+    display: flex;
+    gap: 6px;
+}
+.restock-request-form input[type="number"] {
+    width: 100%;
+    padding: 6px 8px;
+    border: 1px solid rgba(117, 11, 29, 0.2);
+    border-radius: 8px;
+    font-size: 0.85rem;
+}
+.btn-restock-request {
+    background: var(--ram-red, #750b1d);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    cursor: pointer;
+}
+.btn-restock-request:disabled { opacity: 0.6; cursor: default; }
+
+.restock-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 28px;
+}
+
+.restock-request-row {
+    background: #fff;
+    border: 1px solid rgba(117, 11, 29, 0.12);
+    border-radius: 12px;
+    padding: 14px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+@media (min-width: 720px) {
+    .restock-request-row { flex-direction: row; align-items: center; justify-content: space-between; }
+}
+
+.restock-request-info { display: flex; flex-direction: column; gap: 2px; }
+.restock-request-info span { font-size: 0.8rem; color: var(--ram-muted, #8a7a5c); }
+
+/* Requester role badge — cashier-filed requests get flagged so
+   admin/manager can spot & monitor them at a glance in the queue. */
+.restock-role-badge {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 1px 9px;
+    border-radius: 999px;
+    margin-left: 8px;
+    vertical-align: middle;
+    background: #ebe6d9;
+    color: var(--ram-muted, #8a7a5c);
+}
+.restock-role-badge.role-cashier {
+    background: rgba(117, 11, 29, 0.12);
+    color: var(--ram-red, #750b1d);
+}
+.restock-role-badge.role-manager {
+    background: rgba(249, 224, 118, 0.35);
+    color: #7a5b06;
+}
+.restock-role-badge.role-admin {
+    background: rgba(47, 125, 60, 0.14);
+    color: #2f7d3c;
+}
+.restock-decline-note { color: var(--ram-red, #750b1d) !important; font-weight: 600; }
+.restock-avail.ok { color: #2f7d3c; font-weight: 600; }
+.restock-avail.low { color: var(--ram-red, #750b1d); font-weight: 600; }
+
+/* ---- Progress bar ---- */
+.restock-progress {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 240px;
+    max-width: 480px;
+}
+.restock-progress.declined {
+    color: var(--ram-red, #750b1d);
+    font-weight: 600;
+    gap: 6px;
+}
+.restock-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    flex: 0 0 auto;
+    width: 90px;
+}
+.restock-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #e6dcc8;
+    border: 2px solid #e6dcc8;
+    transition: background 0.3s ease, border-color 0.3s ease;
+}
+.restock-step.done .restock-dot { background: var(--ram-red, #750b1d); border-color: var(--ram-red, #750b1d); }
+.restock-step.active .restock-dot {
+    background: var(--ram-yellow, #f9e076);
+    border-color: var(--ram-red, #750b1d);
+    box-shadow: 0 0 0 3px rgba(117, 11, 29, 0.12);
+}
+.restock-step-label {
+    font-size: 0.68rem;
+    text-align: center;
+    color: var(--ram-muted, #8a7a5c);
+}
+.restock-step.done .restock-step-label,
+.restock-step.active .restock-step-label { color: #3a2f1c; font-weight: 600; }
+
+.restock-line {
+    flex: 1 1 auto;
+    height: 3px;
+    background: #e6dcc8;
+    margin-bottom: 18px;
+    transition: background 0.3s ease;
+}
+.restock-line.filled { background: var(--ram-red, #750b1d); }
+
+.restock-reviewer-actions { display: flex; gap: 8px; }
+.btn-advance, .btn-decline {
+    border: none;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+.btn-advance { background: var(--ram-red, #750b1d); color: #fff; }
+.btn-decline { background: transparent; color: var(--ram-red, #750b1d); border: 1px solid var(--ram-red, #750b1d); }
+
+/* ---- Batch card: one progress bar per submission, items listed under it ---- */
+.restock-batch-card {
+    background: var(--ram-cream);
+    border: 1px solid rgba(117, 11, 29, 0.12);
+    border-radius: 12px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+.restock-batch-header {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.restock-batch-header.restock-batch-toggle {
+    background: none;
+    border: none;
+    width: 100%;
+    text-align: left;
+    padding: 0;
+    cursor: pointer;
+    font-family: inherit;
+}
+.restock-batch-chevron {
+    transition: transform 0.25s ease;
+    margin-right: 6px;
+    color: var(--ram-red, #750b1d);
+}
+.restock-batch-toggle.collapsed .restock-batch-chevron {
+    transform: rotate(-90deg);
+}
+.restock-batch-items {
+    overflow: hidden;
+    transition: max-height 0.25s ease;
+}
+.restock-batch-items.collapsed {
+    display: none;
+}
+@media (min-width: 720px) {
+    .restock-batch-header { flex-direction: row; align-items: center; justify-content: space-between; }
+}
+.restock-batch-meta { display: flex; flex-direction: column; gap: 2px; }
+.restock-batch-meta span { font-size: 0.8rem; color: var(--ram-muted, #8a7a5c); }
+
+.restock-batch-items {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid rgba(117, 11, 29, 0.08);
+}
+.restock-batch-item {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    font-size: 0.85rem;
+}
+.restock-batch-item + .restock-batch-item { border-top: 1px solid rgba(117, 11, 29, 0.06); }
+.restock-batch-item-name { font-weight: 600; color: #3a2f1c; }
+.restock-batch-item-qty { color: var(--ram-muted, #8a7a5c); font-size: 0.8rem; }
+
+.restock-stage-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+    background: #ebe6d9;
+    color: var(--ram-muted, #8a7a5c);
+}
+.restock-stage-badge.stage-reviewed,
+.restock-stage-badge.stage-sent_to_supplier { background: rgba(249, 224, 118, 0.35); color: #7a5b06; }
+.restock-stage-badge.stage-delivered { background: rgba(47, 125, 60, 0.14); color: #2f7d3c; }
+.restock-stage-badge.stage-declined { background: rgba(117, 11, 29, 0.1); color: var(--ram-red, #750b1d); }
+/* ---- Confirm Purchase Request modal (same feel as pos.css checkout modal) ---- */
+.restock-modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(43, 24, 16, 0.55);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+.restock-modal-overlay.show { display: flex; }
+
+.restock-modal {
+    background: #fff;
+    border-radius: 20px;
+    padding: 26px 26px 22px;
+    max-width: 440px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
+}
+.restock-modal h3 {
+    margin: 0 0 4px;
+    color: var(--ram-red, #750b1d);
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.restock-modal-sub {
+    color: var(--ram-muted, #8a7a5c);
+    font-size: 0.82rem;
+    margin: 0 0 14px;
+}
+
+.restock-modal-items {
+    max-height: 260px;
+    overflow-y: auto;
+    border: 1px dashed rgba(117, 11, 29, 0.25);
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+}
+.restock-modal-items .m-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    padding: 6px 0;
+    border-bottom: 1px dashed rgba(117, 11, 29, 0.1);
+}
+.restock-modal-items .m-row:last-child { border-bottom: none; }
+.restock-modal-items .m-name { color: var(--ram-ink, #2b1810); font-weight: 600; }
+.restock-modal-items .m-qty { color: var(--ram-red, #750b1d); font-weight: 700; white-space: nowrap; margin-left: 10px; }
+
+.restock-modal-total {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 800;
+    color: var(--ram-red, #750b1d);
+    font-size: 0.95rem;
+    padding-top: 4px;
+    margin-bottom: 4px;
+}
+
+.restock-modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+}
+.restock-modal-actions .btn-restock-cancel,
+.restock-modal-actions .btn-restock-confirm {
+    flex: 1;
+    padding: 12px;
+    border-radius: 50px;
+    font-weight: 800;
+    font-size: 0.85rem;
+    cursor: pointer;
+    border: 2px solid var(--ram-red, #750b1d);
+}
+.restock-modal-actions .btn-restock-cancel { background: #fff; color: var(--ram-red, #750b1d); }
+.restock-modal-actions .btn-restock-cancel:hover { background: var(--ram-bg, #fdf6e3); }
+.restock-modal-actions .btn-restock-confirm { background: var(--ram-red, #750b1d); color: #fff; }
+.restock-modal-actions .btn-restock-confirm:hover { background: #5c0916; }
+.restock-modal-actions .btn-restock-confirm:disabled { background: #c9b8ab; border-color: #c9b8ab; cursor: not-allowed; }

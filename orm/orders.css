@@ -1,0 +1,152 @@
+/* ============ Orders & Reservations — receivables queue ============ */
+/* Builds on pos.css (pos-modal-*, pos-btn-*, pos-input, pos-field-label,
+   pos-loading/pos-spinner, pos-receipt-*) and dashboard.css (.panel,
+   .transactions-table, ram-fade-slide-in). No product grid/cart here
+   anymore — orders and reservations are created elsewhere; this page
+   only processes what's already queued up. */
+
+.type-toggle {
+    display: flex;
+    gap: 8px;
+    padding: 0 0 4px;
+    margin: 4px 0 16px;
+}
+.type-btn {
+    flex: 1;
+    max-width: 260px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 2px solid var(--ram-red);
+    background: var(--ram-cream);
+    color: var(--ram-red);
+    font-weight: 800;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+.type-btn:hover { border-color: var(--ram-red); }
+.type-btn.active {
+    background: var(--ram-red);
+    border-color: var(--ram-red);
+    color: var(--ram-cream);
+}
+.type-btn .q-count {
+    background: rgba(0,0,0,0.15);
+    padding: 1px 8px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+}
+.type-btn.active .q-count { background: rgba(255, 255, 255, 0.25); }
+
+.history-panel {
+    padding: 18px;
+    animation: ram-fade-slide-in 0.45s ease both;
+}
+.history-panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+.history-panel-head h3 {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--ram-red);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.table-scroll { overflow-x: auto; }
+.queue-table th { white-space: nowrap; }
+.hist-items-cell {
+    max-width: 320px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--ram-muted);
+    font-size: 0.82rem;
+}
+.empty-row td {
+    text-align: center;
+    color: var(--ram-muted);
+    padding: 20px !important;
+    white-space: normal !important;
+}
+
+.pr-row-actions { display: flex; gap: 8px; white-space: nowrap; }
+
+/* ---- queue status badges (Pending/Preparing/Reserved) ---- */
+.status-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+.status-pending   { background: #fff3cd; color: #8a6300; }
+.status-reserved  { background: #fff3cd; color: #8a6300; }
+.status-preparing { background: #e4ecff; color: #2a4bb3; }
+.status-ready     { background: #d8f3dc; color: #1b6b34; }
+
+/* ---- confirm/summary rows (reused inside the payment modal) ---- */
+.confirm-reservation-summary {
+    margin-top: 14px;
+    margin-bottom: 10px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--ram-bg);
+    border: 1px dashed rgba(117,11,29,0.25);
+    font-size: 0.82rem;
+    color: var(--ram-ink);
+}
+.confirm-reservation-summary .r-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 2px 0;
+}
+.confirm-reservation-summary .r-row strong { color: var(--ram-red); }
+
+.payment-short-note {
+    color: #b3261e;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin: 8px 0 0;
+}
+
+@media (max-width: 640px) {
+    .type-toggle { flex-direction: column; }
+    .type-btn { max-width: none; }
+}
+
+.queue-process-btn:disabled {
+    background: #ccc;
+    border-color: #ccc;
+    color: #777;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.pos-btn-secondary2{
+    flex: 1;
+    padding: 12px;
+    border-radius: 50px;
+    font-weight: 800;
+    font-size: 0.85rem;
+    cursor: pointer;
+    border: 2px solid var(--ram-red);
+    background: var(--ram-cream); 
+    color: var(--ram-red); 
+    transition: 0.4s ease-in-out;
+}
+.pos-btn-secondary2:hover { 
+    background: var(--ram-red); 
+    color: var(--ram-cream); 
+}

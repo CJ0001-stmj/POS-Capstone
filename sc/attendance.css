@@ -1,0 +1,182 @@
+/* ============ My Attendance ============ */
+/* Builds on top of dashboard.css (.panel, .kpi-strip, .content,
+   ram-fade-slide-in keyframe). This file fills in the classes that page
+   otherwise had no styling for: view tabs, the record table, and status
+   badges — plus a bit of extra polish so it doesn't read as a bare list. */
+
+.attendance-content { padding: 22px 28px; }
+
+/* ---- assigned-shift KPI card gets a small accent so it reads as the
+   "headline" stat, not just another number in the strip ---- */
+.kpi-strip .kpi-card:first-child {
+    background: linear-gradient(135deg, var(--ram-cream) 0%, #fff5d4 100%);
+    border: 1px solid rgba(117,11,29,0.12);
+}
+
+/* ---- panel head + view tabs ---- */
+.panel-head {
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.an-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.an-tab {
+    display: inline-flex;
+    align-items: center;
+    background: #fff;
+    border: 2px solid rgba(117,11,29,0.2);
+    color: var(--ram-red);
+    font-weight: 700;
+    font-size: 0.8rem;
+    padding: 7px 16px;
+    border-radius: 50px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+.an-tab:hover {
+    border-color: var(--ram-red);
+    color: var(--ram-red);
+}
+.an-tab.active {
+    background: var(--ram-red);
+    border-color: var(--ram-red);
+    color: var(--ram-yellow);
+}
+
+/* ---- shift record table ---- */
+.table-scroll { overflow-x: auto; }
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    margin-top: 14px;
+}
+.data-table thead th {
+    text-align: left;
+    font-size: 0.7rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--ram-muted);
+    padding: 8px 10px;
+    border-bottom: 2px solid rgba(117,11,29,0.15);
+    white-space: nowrap;
+}
+.data-table tbody td {
+    padding: 12px 10px;
+    border-bottom: 1px dashed rgba(117,11,29,0.12);
+    vertical-align: middle;
+}
+.data-table tbody tr {
+    animation: ram-fade-slide-in 0.35s ease both;
+}
+.data-table tbody tr:nth-child(1) { animation-delay: 0.02s; }
+.data-table tbody tr:nth-child(2) { animation-delay: 0.05s; }
+.data-table tbody tr:nth-child(3) { animation-delay: 0.08s; }
+.data-table tbody tr:nth-child(4) { animation-delay: 0.11s; }
+.data-table tbody tr:nth-child(5) { animation-delay: 0.14s; }
+.data-table tbody tr:hover { background: var(--ram-bg); }
+.data-table tbody tr:last-child td { border-bottom: none; }
+.data-table tbody td em {
+    color: var(--ram-muted);
+    font-style: normal;
+    font-size: 0.75rem;
+}
+
+/* ---- status badges ---- */
+.status-badge {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+.status-fulfilled { background: rgba(46,125,79,0.14); color: var(--ram-good, #2e7d4f); }
+.status-cancelled { background: rgba(179,38,30,0.12); color: #b3261e; }
+.status-preparing { background: rgba(184,121,11,0.16); color: #b8790b; }
+
+.empty-note {
+    color: var(--ram-muted);
+    font-size: 0.85rem;
+    padding: 20px 4px;
+    margin: 0;
+    text-align: center;
+}
+
+@media (max-width: 640px) {
+    .attendance-content { padding: 16px; }
+    .an-tabs { width: 100%; }
+    .an-tab { flex: 1; justify-content: center; }
+}
+
+/* ---- out-of-shift modal (shown when shift-guard.php bounces a cashier
+   here from a locked page) ---- */
+.shift-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(43,24,16,0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    padding: 20px;
+    animation: ram-fade-slide-in 0.25s ease both;
+}
+
+.shift-modal {
+    background: var(--ram-cream);
+    border: 2px solid var(--ram-red);
+    border-radius: 18px;
+    max-width: 420px;
+    width: 100%;
+    padding: 28px 26px 24px;
+    text-align: center;
+    box-shadow: 0 20px 45px rgba(0,0,0,0.3);
+}
+
+.shift-modal-icon {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    background: rgba(117,11,29,0.1);
+    color: var(--ram-red);
+    font-size: 1.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.shift-modal h2 {
+    margin: 0 0 10px;
+    font-size: 1.15rem;
+    color: var(--ram-red);
+    font-weight: 800;
+}
+
+.shift-modal p {
+    margin: 0 0 20px;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--ram-ink);
+}
+
+.shift-modal .pos-btn-primary {
+    padding: 10px 28px;
+    border-radius: 50px;
+    font-weight: 800;
+    font-size: 0.85rem;
+    border: 2px solid var(--ram-red);
+    background: var(--ram-red);
+    color: #fff;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+.shift-modal .pos-btn-primary:hover { background: var(--ram-red-dark, #5a0816); }

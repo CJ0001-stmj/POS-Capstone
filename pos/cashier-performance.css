@@ -1,0 +1,188 @@
+/* ============ Cashier Performance (admin-only POS sub-module) ============ */
+
+.dash-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.dash-card {
+    background: var(--ram-cream);;
+    border: 1px solid rgba(117,11,29,0.12);
+    border-top: 4px solid var(--ram-red);
+    border-radius: 14px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.295);
+}
+
+.dash-card-label {
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--ram-muted);
+}
+
+.dash-card-value {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--ram-ink);
+}
+
+.section-label {
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--ram-muted);
+    margin: 0 0 10px 4px;
+}
+
+/* .an-panel / .an-panel-head / .an-rank-table* come from analytics.css */
+
+.filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.filter-select {
+    padding: 9px 14px;
+    border: 2px solid rgba(117,11,29,0.25);
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--ram-ink);
+    background: #fff;
+    outline: none;
+}
+.filter-select:focus { border-color: var(--ram-red); }
+
+@media (max-width: 900px) {
+    .dash-cards { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 520px) {
+    .dash-cards { grid-template-columns: 1fr; }
+}
+/* ---- Cash drawer discrepancy summary + table ---- */
+.dash-card-loss .dash-card-value.loss-negative { color: #b3261e; }
+.dash-card-loss .dash-card-value.loss-positive { color: var(--ram-warn); }
+
+.disc-badge {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+.disc-badge.disc-balanced { background: rgba(46,125,79,0.15); color: var(--ram-good); }
+.disc-badge.disc-short    { background: rgba(179,38,30,0.15); color: #b3261e; }
+.disc-badge.disc-over     { background: rgba(184,121,11,0.18); color: var(--ram-warn); }
+/* ---- Per-cashier transaction overview (expandable row) ---- */
+.cp-row { cursor: pointer; }
+.cp-row:hover td { background: rgba(117,11,29,0.04); }
+.cp-caret {
+    font-size: 0.7rem;
+    color: var(--ram-muted);
+    margin-right: 4px;
+    transition: transform 0.2s ease;
+    display: inline-block;
+}
+.cp-row.cp-row-open .cp-caret { transform: rotate(90deg); }
+
+.cp-detail-row td {
+    padding: 0 8px 16px !important;
+    border-bottom: 1px dashed rgba(117,11,29,0.12);
+}
+
+.cp-detail {
+    background: rgba(117,11,29,0.04);
+    border-radius: 12px;
+    padding: 14px 16px;
+}
+.cp-detail-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+    font-size: 0.85rem;
+}
+.cp-detail-head strong { color: var(--ram-red); }
+.cp-detail-head span { color: var(--ram-muted); font-size: 0.78rem; }
+
+.cp-txn-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+}
+.cp-txn-table th {
+    text-align: left;
+    color: var(--ram-muted);
+    font-weight: 700;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    padding: 6px 8px;
+    border-bottom: 2px solid rgba(117,11,29,0.2);
+}
+.cp-txn-table td {
+    padding: 7px 8px;
+    border-bottom: 1px solid rgba(117,11,29,0.08);
+    color: var(--ram-ink);
+}
+.cp-txn-table tbody tr:hover td { background: rgba(255,255,255,0.6); }
+
+.cp-status-badge {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+    text-transform: uppercase;
+}
+.cp-status-completed { background: rgba(46,125,79,0.15); color: var(--ram-good); }
+.cp-status-voided    { background: rgba(179,38,30,0.15); color: #b3261e; }
+.cp-status-modified  { background: rgba(184,121,11,0.18); color: var(--ram-warn); }
+
+/* ---- Per-receipt line items (nested one level deeper) ---- */
+.cp-txn-row { cursor: pointer; }
+.cp-txn-row:hover td { background: rgba(255,255,255,0.6); }
+.cp-txn-table th:first-child, .cp-txn-table td:first-child { width: 18px; padding-right: 0; }
+
+.cp-items-row td {
+    padding: 4px 8px 12px 26px !important;
+    border-bottom: 1px solid rgba(117,11,29,0.08);
+}
+
+.cp-item-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.76rem;
+    background: rgba(255,255,255,0.55);
+    border-radius: 8px;
+    overflow: hidden;
+}
+.cp-item-table th {
+    text-align: left;
+    color: var(--ram-muted);
+    font-weight: 700;
+    font-size: 0.66rem;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    padding: 5px 8px;
+    border-bottom: 2px solid rgba(117,11,29,0.15);
+}
+.cp-item-table td {
+    padding: 5px 8px;
+    border-bottom: 1px solid rgba(117,11,29,0.06);
+    color: var(--ram-ink);
+}
+.cp-item-table tbody tr:last-child td { border-bottom: none; }
